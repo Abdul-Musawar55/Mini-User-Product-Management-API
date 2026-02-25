@@ -1,0 +1,18 @@
+const mongoose = require("mongoose");
+
+const userSchema = new mongoose.Schema({
+    fullName: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    age: {
+        type: Number,
+        required: true,
+        min: 1
+    }
+},              
+{timestamps: true}
+)
+
+module.exports = mongoose.model("User", userSchema)
